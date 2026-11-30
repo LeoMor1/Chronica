@@ -1,18 +1,12 @@
 use std::path::PathBuf;
 
-use log::{info, error};
+use log::{error, info};
 use tauri::Manager;
 
-use crate::services::ping;
 use crate::services::pages;
 
-fn get_root(app: &tauri::AppHandle) -> Result<PathBuf, String>{
+fn get_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     app.path().app_data_dir().map_err(|e| e.to_string())
-}
-
-#[tauri::command]
-pub fn ping(name: &str) -> String {
-    ping::fs_ping(name)
 }
 
 #[tauri::command]
