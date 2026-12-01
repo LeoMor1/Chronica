@@ -1,12 +1,9 @@
-use std::path::Path;
 use std::path::PathBuf;
 
 use log::{error, info};
 use tauri::Manager;
 
 use crate::services::pages;
-use crate::services::world;
-use crate::services::world::World;
 
 fn get_root(app: &tauri::AppHandle) -> Result<PathBuf, String> {
     app.path().app_data_dir().map_err(|e| e.to_string())
@@ -40,16 +37,4 @@ pub fn load_page(app: tauri::AppHandle, title: String) -> Result<String, String>
 pub fn list_pages(app: tauri::AppHandle) -> Result<Vec<String>, String> {
     let root = get_root(&app)?;
     pages::list_pages(&root)
-}
-
-#[tauri::command]
-#[specta::specta]
-pub fn load_world(path: &Path) -> Result<World, String> {
-    world::load_world(path)
-}
-
-#[tauri::command]
-#[specta::specta]
-pub fn create_world(path: &Path, world: World) -> Result<(), String> {
-    world::create_world(path, world)
 }

@@ -1,4 +1,4 @@
-import { appState } from "#lib/store/worlds.svelte.ts";
+import { appState } from "#lib/store/app.svelte.ts";
 import { open } from '@tauri-apps/plugin-dialog';
 import { commands, type World } from "../../bindings";
 import type { Path } from "$app/types";

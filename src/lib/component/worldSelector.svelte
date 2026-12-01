@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { appState } from "#lib/store/worlds.svelte.ts";
+    import { appState } from "#lib/store/app.svelte.ts";
     import { open } from '@tauri-apps/plugin-dialog';
     import { commands } from "../../bindings";
     import type { World } from "../../bindings";

@@ -9,11 +9,9 @@ pub fn run() {
     // 1. Le builder specta : il collectionne tes commandes
     let specta_builder = Builder::new()
         .commands(collect_commands![
-            commands::commands::save_page,
-            commands::commands::load_page,
-            commands::commands::list_pages,
-            commands::commands::load_world,
-            commands::commands::create_world,
+            commands::pages::save_page,
+            commands::pages::load_page,
+            commands::pages::list_pages,
         ]);
 
     // 2. Export des bindings en dev uniquement (AVANT le move dans setup)
