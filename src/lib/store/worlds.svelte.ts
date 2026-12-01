@@ -1,9 +1,6 @@
-type worldType = {
-    root: string | null;
-    title: string;
-}
+import type { World } from "../../bindings";
 
-export const world = $state<worldType>({
-    root: '',
-    title: ''
+export const appState = $state({
+    currentWorld: null as World | null,
+    selectedDir: ''
 })

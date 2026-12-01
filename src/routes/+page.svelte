@@ -3,12 +3,14 @@
     import MarkdownEditor from '#lib/component/markdownEditor.svelte';
     import {refreshList} from '#lib/services/pages.ts'
     import PageSelector from '#lib/component/pageSelector.svelte';
+  import WorldSelector from '#lib/component/worldSelector.svelte';
 
     onMount(() => { refreshList(); });
-    
+
 </script>
 
 <main class="container">
     <MarkdownEditor/>
     <PageSelector/>
+    <WorldSelector/>
 </main>
