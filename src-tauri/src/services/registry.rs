@@ -1,4 +1,9 @@
-use std::{fs::{self, File}, path::{Path, PathBuf}, sync::{LazyLock, Mutex, MutexGuard, OnceLock}, vec};
+use std::{
+    fs::{self, File},
+    path::{Path, PathBuf},
+    sync::{LazyLock, Mutex, MutexGuard, OnceLock},
+    vec,
+};
 
 use crate::services::world::world_registry::{self, WorldRegistry};
 
@@ -7,22 +12,24 @@ use serde::{Deserialize, Serialize};
 #[derive(Serialize, Deserialize)]
 pub struct Registry {
     world_list: Vec<WorldRegistry>,
-    last_world: String
+    last_world: String,
 }
 
 static INSTANCE: OnceLock<Mutex<Registry>> = OnceLock::new();
 
 impl Registry {
-
     fn empty() -> Registry {
-        Registry { world_list: Vec::new(), last_world: "".to_string() }
+        Registry {
+            world_list: Vec::new(),
+            last_world: "".to_string(),
+        }
     }
 
-    fn get_file(path: &Path) -> PathBuf{
+    fn get_file(path: &Path) -> PathBuf {
         path.join("registry.json")
     }
 
-    fn load(path: &Path) -> Result<Self, String>{
+    fn load(path: &Path) -> Result<Self, String> {
         let dir = Registry::get_file(path);
         if !dir.exists() {
             return Err(format!("Le dossier n'existe pas: {}", dir.display()));
@@ -38,7 +45,7 @@ impl Registry {
         serde_json::to_writer_pretty(&file, self).map_err(|e| e.to_string())
     }
 
-    pub fn init(path: &Path) -> Result<(), String>{
+    pub fn init(path: &Path) -> Result<(), String> {
         let dir = Registry::get_file(path);
         if !dir.exists() {
             if let Some(parent) = dir.parent() {

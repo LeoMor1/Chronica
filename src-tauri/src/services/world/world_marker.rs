@@ -1,4 +1,7 @@
-use std::{fs::{self, File}, path::{Path, PathBuf}};
+use std::{
+    fs::{self, File},
+    path::{Path, PathBuf},
+};
 
 use serde::{Deserialize, Serialize};
 
@@ -9,11 +12,10 @@ pub struct WorldMarker {
 }
 
 impl WorldMarker {
-
     pub fn new(title: &str) -> Self {
-        WorldMarker { 
-            title: title.to_string(), 
-            version: 1.0 
+        WorldMarker {
+            title: title.to_string(),
+            version: 1.0,
         }
     }
 
@@ -25,7 +27,7 @@ impl WorldMarker {
         let dir = WorldMarker::get_file(path);
         let file = File::create(&dir).map_err(|e| e.to_string())?;
         serde_json::to_writer_pretty(&file, self).map_err(|e| e.to_string())
-    } 
+    }
 
     pub fn load(path: &Path) -> Result<Self, String> {
         let dir = WorldMarker::get_file(path);

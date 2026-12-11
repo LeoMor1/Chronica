@@ -1,6 +1,12 @@
 use std::path::Path;
 
-use crate::{commands::world, services::{registry::{self, Registry}, world::{World, world_marker::WorldMarker}}};
+use crate::{
+    commands::world,
+    services::{
+        registry::{self, Registry},
+        world::{World, world_marker::WorldMarker},
+    },
+};
 
 #[tauri::command]
 #[specta::specta]

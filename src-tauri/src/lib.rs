@@ -2,17 +2,16 @@ mod commands;
 mod services;
 
 use specta_typescript::Typescript;
-use tauri_specta::{collect_commands, Builder};
+use tauri_specta::{Builder, collect_commands};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     // 1. Le builder specta : il collectionne tes commandes
-    let specta_builder = Builder::new()
-        .commands(collect_commands![
-            commands::pages::save_page,
-            commands::pages::load_page,
-            commands::pages::list_pages,
-        ]);
+    let specta_builder = Builder::new().commands(collect_commands![
+        commands::pages::save_page,
+        commands::pages::load_page,
+        commands::pages::list_pages,
+    ]);
 
     // 2. Export des bindings en dev uniquement (AVANT le move dans setup)
     #[cfg(debug_assertions)]
@@ -20,7 +19,7 @@ pub fn run() {
         .export(Typescript::default(), "../src/bindings.ts")
         .expect("échec de l'export des bindings");
 
-    // 3. Le builder Tauri : inchangé, sauf l'invoke_handler
+    // 3. Le builder Tauri
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -28,7 +27,7 @@ pub fn run() {
         .setup(move |app| {
             specta_builder.mount_events(app); // <- le raccord des événements
 
-            // Ton câblage du log, intact
+            // Câblage du log
             if cfg!(debug_assertions) {
                 app.handle().plugin(
                     tauri_plugin_log::Builder::default()
