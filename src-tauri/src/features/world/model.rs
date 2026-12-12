@@ -1,10 +1,7 @@
-pub mod world_marker;
-pub mod world_registry;
-
 use serde::{Deserialize, Serialize};
 use std::path::Path;
 
-use crate::services::world::world_marker::WorldMarker;
+use crate::features::world::marker::WorldMarker;
 
 #[derive(Serialize, Deserialize, specta::Type)]
 #[serde(rename_all = "camelCase")]

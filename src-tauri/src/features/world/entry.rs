@@ -1,17 +1,17 @@
-use crate::services::world::World;
-
 use serde::{Deserialize, Serialize};
 
+use crate::features::world::World;
+
 #[derive(Clone, Serialize, Deserialize, specta::Type)]
-pub struct WorldRegistry {
-    title: String,
-    path: String,
+pub struct WorldEntry {
+    pub title: String,
+    pub path: String,
 }
 
-impl WorldRegistry {
+impl WorldEntry {
     pub fn new(world: &World) -> Self {
-        WorldRegistry {
-            title: world.title.to_string(),
+        WorldEntry {
+            title: world.title.clone(),
             path: world.path.clone(),
         }
     }
