@@ -15,6 +15,7 @@ pub fn run() {
         features::registry::commands::get_world_list,
         features::world::commands::open_world,
         features::world::commands::open_last_world,
+        features::world::commands::create_world,
     ]);
 
     #[cfg(debug_assertions)]

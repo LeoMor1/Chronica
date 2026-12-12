@@ -19,7 +19,7 @@ impl WorldMarker {
         }
     }
 
-    fn file_path(dir: &Path) -> PathBuf {
+    pub fn file_path(dir: &Path) -> PathBuf {
         dir.join("chronica.json")
     }
 

@@ -8,11 +8,20 @@ export const commands = {
 	savePage: (title: string, contents: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_page", { title, contents }, options),
 	loadPage: (title: string, options?: InvokeOptions) => __TAURI_INVOKE<string>("load_page", { title }, options),
 	listPages: (options?: InvokeOptions) => __TAURI_INVOKE<string[]>("list_pages", undefined, options),
-	getWorldList: (options?: InvokeOptions) => __TAURI_INVOKE<WorldRegistry[]>("get_world_list", undefined, options),
+	getWorldList: (options?: InvokeOptions) => __TAURI_INVOKE<WorldEntry[]>("get_world_list", undefined, options),
+	openWorld: (path: string, options?: InvokeOptions) => __TAURI_INVOKE<World>("open_world", { path }, options),
+	openLastWorld: (options?: InvokeOptions) => __TAURI_INVOKE<World>("open_last_world", undefined, options),
+	createWorld: (path: string, title: string, options?: InvokeOptions) => __TAURI_INVOKE<World>("create_world", { path, title }, options),
 };
 
 /* Types */
-export type WorldRegistry = {
+export type World = {
+	title: string,
+	path: string,
+	version: number | null,
+};
+
+export type WorldEntry = {
 	title: string,
 	path: string,
 };

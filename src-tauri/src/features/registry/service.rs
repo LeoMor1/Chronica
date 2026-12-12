@@ -15,6 +15,7 @@ pub struct Registry {
 }
 
 static INSTANCE: OnceLock<Mutex<Registry>> = OnceLock::new();
+static DATA_DIR: OnceLock<PathBuf> = OnceLock::new();
 
 impl Registry {
     fn empty() -> Registry {
@@ -37,25 +38,37 @@ impl Registry {
         serde_json::from_str(&json).map_err(|e| e.to_string())
     }
 
-    pub fn save(&self, path: &Path) -> Result<(), String> {
-        let file = Registry::file_path(path);
+    pub fn save(&self) -> Result<(), String> {
+        let dir = Self::data_dir()?;
+        let file = Registry::file_path(dir);
         let f = File::create(&file).map_err(|e| e.to_string())?;
         serde_json::to_writer_pretty(&f, self).map_err(|e| e.to_string())
     }
 
     pub fn init(path: &Path) -> Result<(), String> {
+        DATA_DIR
+            .set(path.to_path_buf())
+            .map_err(|_| "Registry::init appelé deux fois".to_string())?;
+
         let file = Registry::file_path(path);
         if !file.exists() {
             if let Some(parent) = file.parent() {
                 fs::create_dir_all(parent).map_err(|e| e.to_string())?;
             }
-            Registry::empty().save(path)?;
+            Registry::empty().save()?;
         }
         let loaded = Registry::load(path)?;
         INSTANCE
             .set(Mutex::new(loaded))
             .map_err(|_| "Registry::init appelé deux fois".to_string())?;
         Ok(())
+    }
+
+    fn data_dir() -> Result<&'static Path, String> {
+        DATA_DIR
+            .get()
+            .map(Path::new)
+            .ok_or_else(|| "Registry::init n'a pas été appelé".to_string())
     }
 
     pub fn get() -> MutexGuard<'static, Registry> {

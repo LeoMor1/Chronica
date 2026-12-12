@@ -1,10 +1,10 @@
 <script lang="ts">
   import { appState } from "#lib/store/app.svelte.ts";
   import { open } from "@tauri-apps/plugin-dialog";
-  import { commands, type WorldRegistry } from "../../bindings";
+  import { commands, type WorldEntry } from "../../bindings";
 
   let world_path = $state("");
-  let world_list = $state<WorldRegistry[]>([]);
+  let world_list = $state<WorldEntry[]>([]);
 
   async function load_worlds() {
     world_list = await commands.getWorldList();
