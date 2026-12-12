@@ -2,7 +2,10 @@ mod commands;
 mod services;
 
 use specta_typescript::Typescript;
+use tauri::Manager;
 use tauri_specta::{Builder, collect_commands};
+
+use crate::services::registry::Registry;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -11,6 +14,7 @@ pub fn run() {
         commands::pages::save_page,
         commands::pages::load_page,
         commands::pages::list_pages,
+        commands::registry::get_world_list,
     ]);
 
     // 2. Export des bindings en dev uniquement (AVANT le move dans setup)
@@ -35,6 +39,11 @@ pub fn run() {
                         .build(),
                 )?;
             }
+
+            let dir = app.path().app_data_dir().map_err(|e| e.to_string())?;
+
+            Registry::init(&dir)?;
+
             Ok(())
         })
         .run(tauri::generate_context!())
