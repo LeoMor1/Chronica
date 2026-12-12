@@ -19,18 +19,18 @@ impl WorldMarker {
         }
     }
 
-    fn get_file(path: &Path) -> PathBuf {
+    fn get_file_path(path: &Path) -> PathBuf {
         path.join("chronica.json")
     }
 
     pub fn save(&self, path: &Path) -> Result<(), String> {
-        let dir = WorldMarker::get_file(path);
+        let dir = WorldMarker::get_file_path(path);
         let file = File::create(&dir).map_err(|e| e.to_string())?;
         serde_json::to_writer_pretty(&file, self).map_err(|e| e.to_string())
     }
 
     pub fn load(path: &Path) -> Result<Self, String> {
-        let dir = WorldMarker::get_file(path);
+        let dir = WorldMarker::get_file_path(path);
         if !dir.exists() {
             return Err(format!("Le dossier n'existe pas: {}", dir.display()));
         }
