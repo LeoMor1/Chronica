@@ -5,22 +5,58 @@ import type { InvokeOptions } from "@tauri-apps/api/core";
 
 /** Commands */
 export const commands = {
+	/**
+	 *  Commande IPC : sauvegarde une page markdown dans `app_data_dir/pages/<slug>.md`.
+	 * 
+	 *  Le titre est slugifié via [`crate::utils::text::sanitize`] pour former le nom de fichier.
+	 *  Loggue le succès ou l'échec.
+	 */
 	savePage: (title: string, contents: string, options?: InvokeOptions) => __TAURI_INVOKE<null>("save_page", { title, contents }, options),
+	/**  Commande IPC : lit le contenu d'une page markdown à partir de son titre. */
 	loadPage: (title: string, options?: InvokeOptions) => __TAURI_INVOKE<string>("load_page", { title }, options),
+	/**
+	 *  Commande IPC : liste les titres de toutes les pages disponibles (sans l'extension `.md`),
+	 *  triés par ordre alphabétique.
+	 */
 	listPages: (options?: InvokeOptions) => __TAURI_INVOKE<string[]>("list_pages", undefined, options),
+	/**
+	 *  Commande IPC : retourne la liste de tous les mondes enregistrés
+	 *  (titre + chemin), lue depuis le registre global.
+	 */
 	getWorldList: (options?: InvokeOptions) => __TAURI_INVOKE<WorldEntry[]>("get_world_list", undefined, options),
+	/**
+	 *  Commande IPC : ouvre un monde depuis le dossier `path`.
+	 * 
+	 *  Lit le fichier `chronica.json` (via [`WorldMarker::load`]) et construit
+	 *  un [`World`] à partir du marqueur et du chemin.
+	 */
 	openWorld: (path: string, options?: InvokeOptions) => __TAURI_INVOKE<World>("open_world", { path }, options),
+	/**  Commande IPC : ouvre le dernier monde utilisé (stocké dans le registre global). */
 	openLastWorld: (options?: InvokeOptions) => __TAURI_INVOKE<World>("open_last_world", undefined, options),
-	createWorld: (path: string, title: string, options?: InvokeOptions) => __TAURI_INVOKE<World>("create_world", { path, title }, options),
+	/**
+	 *  Commande IPC : crée un nouveau monde dans le dossier `path` avec le `title` donné.
+	 * 
+	 *  Écrit `chronica.json`, enregistre le monde dans le registre global et le définit
+	 *  comme dernier monde ouvert.
+	 * 
+	 *  # Erreurs
+	 *  Si un fichier `chronica.json` existe déjà dans `path`.
+	 */
+	createWorld: (parent: string, title: string, options?: InvokeOptions) => __TAURI_INVOKE<World>("create_world", { parent, title }, options),
 };
 
 /* Types */
+/**  Représentation d'un monde ouvert, exposée au frontend via specta. */
 export type World = {
 	title: string,
 	path: string,
 	version: number | null,
 };
 
+/**
+ *  Entrée lightweight représentant un monde dans la liste du registre
+ *  (titre + chemin uniquement, exposé au frontend via specta).
+ */
 export type WorldEntry = {
 	title: string,
 	path: string,

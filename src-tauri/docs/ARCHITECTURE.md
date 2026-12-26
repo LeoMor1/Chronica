@@ -11,6 +11,9 @@ src-tauri/src/
 ├── main.rs                          Point d'entrée binaire
 ├── lib.rs                           Config Tauri + specta, enregistrement des commandes
 ├── app.rs                           Helper partagé : dossier app_data_dir
+├── utils/                           Fonctions utilitaires transverses
+│   ├── mod.rs
+│   └── text.rs                      sanitize() — slugification de chaînes
 └── features/
     ├── mod.rs
     ├── pages/                       Feature "pages markdown"
@@ -50,5 +53,6 @@ Système de fichiers               app_data_dir/ (registry.json, pages/*.md, <wo
 - **`commands.rs`** = uniquement de l'IPC Tauri (validation + délégation). Pas de logique disque.
 - **`service.rs`** / **`model.rs`** / etc. = testable sans Tauri.
 - **`app.rs`** = utilitaires transverses (accès au dossier de données).
+- **`utils/`** = fonctions pures réutilisables partout (`text::sanitize`, etc.).
 - Le singleton `Registry` est initialisé une fois au démarrage dans `lib.rs::run()`.
 - Les noms sont dédupliqués : `world::entry` (WorldEntry) vs `registry::service` (Registry) — plus de collision.

@@ -16,7 +16,7 @@
 </script>
 
 <section>
-  <select bind:value={world_path}>
+  <select bind:value={world_path} onclick={load_worlds}>
     <option value="" disabled selected>Sélectionner un monde</option>
     {#each world_list as w (w.path)}
       <option value={w.path}>{w.title}</option>

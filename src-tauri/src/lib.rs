@@ -1,11 +1,17 @@
-mod app;
-mod features;
+pub mod app;
+pub mod features;
+pub mod utils;
 
 use specta_typescript::Typescript;
 use tauri_specta::{Builder, collect_commands};
 
 use crate::features::registry::service::Registry;
 
+/// Point d'entrée de l'application Tauri.
+///
+/// Configure specta (génération des bindings TypeScript en debug), enregistre
+/// toutes les commandes IPC, initialise le logger et le registre global,
+/// puis lance la boucle d'événements Tauri.
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let specta_builder = Builder::new().commands(collect_commands![
